@@ -1,0 +1,9 @@
+[Unit]
+Description=Generate System Health Snapshot
+After=network.target local-fs.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/health-snapshot/health_snapshot.sh --save
+StandardOutput=journal
+StandardError=journal
